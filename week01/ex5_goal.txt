@@ -1,0 +1,78 @@
+Exercise 5 — Log analysis
+Goal: write a prompt that extracts ERROR lines from ex5_server.log, groups them by service and error type,
+counts them, ranks by severity/frequency, and returns valid JSON with a short root-cause hypothesis for each group.
+
+==================================================================
+انت  Senior DevOps Engineer و Senior Backend Developer بخبرة اكثر من 50 عام اريد منك عمل نظام احترافي فيه عدة خدمات (auth, payment, db-pool, catalog) المطلوب أسطر ERROR فقط مجمعة حسب الخدمة ونوع الخطأ مع العدد. وترتيب حسب درجة الخطورة والتكرار وفرضية سبب لكل مجموعة والصيغة هي json صالح فقط بدون اي نص قبله أو بعده وjson صحيح يمكن قراءته برمجيا والاعداد مطابقة للملف
+==================================================================
+
+
+{
+  "source": "ex5_server.log",
+  "level_filter": "ERROR",
+  "total_errors": 8,
+  "total_groups": 4,
+  "sort_order": ["severity", "count"],
+  "severity_scale": ["critical", "high", "medium", "low"],
+  "services": ["db-pool", "payment-api", "catalog-api", "auth-service"],
+  "error_groups": [
+    {
+      "rank": 1,
+      "service": "db-pool",
+      "error_type": "TOO_MANY_CONNECTIONS",
+      "message": "Too many connections (max=100)",
+      "severity": "critical",
+      "count": 3,
+      "first_seen": "2026-11-23 08:04:01",
+      "last_seen": "2026-11-23 08:07:45",
+      "affected_ids": [],
+      "hypothesis": "تسريب اتصالات أو استعلامات بطيئة تحجز الاتصالات حتى بلوغ الحد الأقصى، أو أن حجم الـ pool لا يناسب الحمل. تحتاج إلى تأكيد من مقاييس قاعدة البيانات.",
+      "recommended_action": "مراقبة الاتصالات النشطة والخاملة، ومراجعة إغلاق الاتصالات والاستعلامات الطويلة قبل رفع الحد الأقصى."
+    },
+    {
+      "rank": 2,
+      "service": "payment-api",
+      "error_type": "BANK_GATEWAY_TIMEOUT",
+      "message": "Timeout while calling bank gateway (5000ms)",
+      "severity": "critical",
+      "count": 3,
+      "first_seen": "2026-11-23 08:01:45",
+      "last_seen": "2026-11-23 08:07:02",
+      "affected_ids": [
+        { "order_id": 88121 },
+        { "order_id": 88125 },
+        { "order_id": 88133 }
+      ],
+      "hypothesis": "بطء أو انقطاع متقطع في بوابة البنك أو في الشبكة المؤدية إليها.",
+      "recommended_action": "التحقق من حالة الطلبات لدى البنك قبل إعادة المحاولة، واستخدام idempotency key، وإضافة circuit breaker."
+    },
+    {
+      "rank": 3,
+      "service": "catalog-api",
+      "error_type": "NULL_POINTER_EXCEPTION",
+      "message": "NullPointerException in ProductMapper line 88",
+      "severity": "medium",
+      "count": 1,
+      "first_seen": "2026-11-23 08:09:00",
+      "last_seen": "2026-11-23 08:09:00",
+      "affected_ids": [],
+      "hypothesis": "قيمة null غير معالجة أثناء تحويل بيانات منتج، ربما بسبب حقل ناقص في السجل.",
+      "recommended_action": "مراجعة السطر 88 في ProductMapper وإضافة فحص null مع اختبار يغطي البيانات الناقصة."
+    },
+    {
+      "rank": 4,
+      "service": "auth-service",
+      "error_type": "JWT_SIGNATURE_INVALID",
+      "message": "JWT signature invalid",
+      "severity": "medium",
+      "count": 1,
+      "first_seen": "2026-11-23 08:05:15",
+      "last_seen": "2026-11-23 08:05:15",
+      "affected_ids": [
+        { "user_id": 3310 }
+      ],
+      "hypothesis": "توكن موقّع بمفتاح قديم أو مختلف بين النسخ، أو توكن تالف أو متلاعب به.",
+      "recommended_action": "التحقق من تزامن مفاتيح التوقيع ومراقبة تكرار المحاولة ومصدرها."
+    }
+  ]
+}
