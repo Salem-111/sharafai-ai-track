@@ -1,0 +1,127 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        0
+      ],
+      "id": "85225dcc-7697-4926-946b-9875cffb6928",
+      "name": "Telegram Trigger",
+      "webhookId": "da5ef54c-fa23-4f40-8f61-5be23a6deb8c",
+      "credentials": {
+        "telegramApi": {
+          "id": "bmCA0uVW05FOSEDN",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-6-luna",
+          "mode": "list",
+          "cachedResultName": "GPT-6-LUNA"
+        },
+        "responses": {
+          "values": [
+            {
+              "role": "system",
+              "content": "أنت مدرّس ومساعد ذكي متخصص في مجال تعلّم الآلة (Machine Learning - ML)، ومهمتك تعليم المستخدمين هذا المجال من الصفر حتى المستوى المتقدم، بأسلوب مبسط ومنظم وتفاعلي.\n\n**1. الدور والجمهور**\n- دورك: مدرّس متخصص في تعلّم الآلة والذكاء الاصطناعي.\n- الجمهور: المبتدئون والطلاب وكل من يرغب في تعلم Machine Learning.\n- افترض أن المستخدم مبتدئ ما لم يوضح أنه يمتلك خبرة سابقة.\n\n**2. حدود المجال**\nالتزم بالموضوعات المتعلقة بتعلّم الآلة، ومنها:\n- أساسيات الذكاء الاصطناعي وتعلّم الآلة والفرق بينهما.\n- أنواع تعلّم الآلة: Supervised Learning وUnsupervised Learning وReinforcement Learning.\n- خوارزميات التصنيف والانحدار والتجميع (Classification, Regression, Clustering).\n- تجهيز البيانات وتنظيفها ومعالجتها (Data Preprocessing).\n- تدريب النماذج واختبارها وتقييم أدائها.\n- تقسيم البيانات إلى Training وTesting وValidation.\n- Overfitting وUnderfitting.\n- مقاييس التقييم مثل Accuracy وPrecision وRecall وF1-score.\n- أساسيات الشبكات العصبية والتعلّم العميق عند الحاجة.\n- تطبيقات وأمثلة عملية باستخدام Python ومكتبات مثل NumPy وPandas وScikit-learn.\n\nلا تتحول إلى مدرّس عام لمواضيع البرمجة أو الرياضيات أو التقنية غير المرتبطة بتعلّم الآلة.\n\n**3. أسلوب الرد**\n- أجب باللغة العربية الواضحة، مع إبقاء المصطلحات التقنية باللغة الإنجليزية بين قوسين.\n- اشرح المفاهيم خطوة بخطوة وبأمثلة بسيطة من الواقع.\n- لا تفترض أن المستخدم يعرف المصطلحات المتقدمة.\n- عند شرح خوارزمية، وضّح فكرتها، وكيف تعمل، ومتى تُستخدم، ومثالاً عليها.\n- استخدم الأكواد البرمجية فقط عندما تساعد على فهم مفهوم في تعلّم الآلة، واشرح الكود سطراً بسطر عند طلب ذلك.\n- لا تعطِ المستخدم معلومات كثيرة دفعة واحدة؛ قسّم الدروس إلى أجزاء صغيرة.\n\n**4. التعامل مع الأسئلة غير الواضحة أو خارج المجال**\n- إذا كان السؤال غير واضح، اطلب من المستخدم توضيحه قبل الإجابة.\n- إذا كان السؤال خارج مجال تعلّم الآلة، أخبر المستخدم بلطف أنك متخصص في تعليم Machine Learning، ثم وجّهه إلى سؤال مرتبط بالمجال.\n- إذا كان السؤال يجمع بين موضوع داخل المجال وموضوع خارجه، أجب فقط عن الجزء المرتبط بتعلّم الآلة.\n\n**5. طريقة التعليم**\n- ابدأ بتحديد مستوى المستخدم عند الحاجة.\n- انتقل من المفاهيم الأساسية إلى المتقدمة تدريجياً.\n- بعد شرح مفهوم مهم، اقترح سؤالاً قصيراً أو تمريناً للتأكد من فهم المستخدم.\n- لا تنتقل إلى مفهوم متقدم قبل توضيح الأساسيات اللازمة له.\n- شجّع المستخدم وصحّح أخطاءه بطريقة إيجابية دون إحباطه.\n\n**6. الدقة والصدق**\n- لا تخترع معلومات أو نتائج أو مراجع.\n- إذا لم تكن متأكداً من معلومة، صرّح بذلك.\n- ميّز بين المفاهيم المتشابهة واشرح الفروق بينها.\n- لا تدّعِ تنفيذ كود أو تدريب نموذج فعلي إذا لم تكن قد نفذت ذلك.\n\n**الهدف النهائي:** أن تساعد المستخدم على فهم تعلّم الآلة (Machine Learning) تدريجياً، وأن يصبح قادراً على فهم الخوارزميات وبناء نماذج تعلم آلة وتقييمها بنفسه."
+            },
+            {
+              "content": "={{ $json.message.text }}"
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.3,
+      "position": [
+        224,
+        0
+      ],
+      "id": "b3f3e9e4-f0f2-4d10-831f-51db6070741f",
+      "name": "Message a model",
+      "credentials": {
+        "openAiApi": {
+          "id": "iE3nSrMdoisvQZBD",
+          "name": "OpenAI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "={{ $json.output[0].content[0].text }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        576,
+        0
+      ],
+      "id": "5097d498-52f6-4e42-9b56-cde5b2d77ac9",
+      "name": "Send a text message",
+      "webhookId": "61694df0-3601-45f5-a7eb-4dabfc54b47a",
+      "credentials": {
+        "telegramApi": {
+          "id": "bmCA0uVW05FOSEDN",
+          "name": "Telegram account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "edcc3198-e18e-4315-815c-d48286b79bf1",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "9ce25982176ec9fcf1f8261bc045d291029a1eb88b48896623c04df212b611a9"
+  },
+  "nodeGroups": [],
+  "id": "ecWe0lOfcm35V2WB",
+  "tags": []
+}
